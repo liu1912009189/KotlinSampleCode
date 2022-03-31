@@ -39,11 +39,11 @@ fun main(){
         """
             <html>
                 <title> <a href = "${repository?.git_url}"> The is kotlin Repository</a></title>
-            
+
                 <p><h4>${repository?.name} </h4></p>
                 <p><h4>${repository?.stargazers_count} </h4></p>
             </html>
-            
+
         """.trimIndent()
     )
     File("test.html").writer().buffered().use {
