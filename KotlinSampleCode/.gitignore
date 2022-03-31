@@ -1,0 +1,14 @@
+/local.properties
+/.idea
+/.gradle
+.DS_Store
+*/build
+*.iml
+/build
+*/src/generated
+*.apk
+/captures
+/custom
+*/bugly
+/app/debug/
+/WYShield
