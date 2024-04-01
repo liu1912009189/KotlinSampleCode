@@ -17,6 +17,7 @@
             </intent-filter>
 
         </activity>
+        <activity android:name=".typeAdvance05.lateInit" />
     </application>
 
 </manifest>

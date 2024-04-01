@@ -3,12 +3,14 @@ buildscript {
    val kotlin_version by extra("1.4.32")
     repositories {
         google()
+        mavenCentral()
         jcenter()
     }
     dependencies {
         classpath ("com.android.tools.build:gradle:4.1.3")
         classpath ("org.jetbrains.kotlin:kotlin-gradle-plugin:$kotlin_version")
 
+        classpath ("org.jetbrains.kotlin:kotlin-serialization:$kotlin_version")
         // NOTE: Do not place your application dependenciges here; they belong
         // in the individual module build.gradle files
     }
@@ -18,6 +20,7 @@ allprojects {
     repositories {
         maven("https://maven.aliyun.com/repository/central")
         google()
+        mavenCentral()
         jcenter()
     }
 }

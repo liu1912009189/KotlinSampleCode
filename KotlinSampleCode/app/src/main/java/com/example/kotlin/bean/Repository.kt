@@ -3,7 +3,7 @@ package com.example.kotlin.bean
 /**
  * Created by liule on 2020/7/28.
  *----2020/7/28-------liule----xxxxxxxxx--
- *
+ * 可以使用benihuo 的插件NewClassDataAction
  *
  */
 data class Repository(
