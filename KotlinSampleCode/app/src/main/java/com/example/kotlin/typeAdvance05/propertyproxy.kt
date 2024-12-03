@@ -27,7 +27,7 @@ import kotlin.reflect.KProperty
  *  3.Delegate.Vetoable (初始值)返回ObservableProperty对象（继承了ReadWriteProperty）  ,可以代理var 变量
  *        和Observable相反，当给变量赋值前，我们可以通过参数lamba来进行判断并过滤一些不必要的赋值，lamba 返回true,表示允许赋值，为false
  *        表示不允许赋值。
- *  4。elegates.notNull 返回了ReadWriteProperty对象。它在读取变量时，如若发现没有赋值，则会跑出异常
+ *  4。Delegates.notNull 返回了ReadWriteProperty对象。它在读取变量时，如若发现没有赋值，则会跑出异常
  *
  */
 private fun String(name: String): String {

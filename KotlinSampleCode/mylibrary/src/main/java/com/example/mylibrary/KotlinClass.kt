@@ -16,7 +16,7 @@ import com.example.mylibrary.interfaces.KotlinInterface
  *                可以修饰内部类，表示类内可见
  *                
  * internal（模块内可见）java:无此相关定义
- *                     kotlin 中可以修饰顶级属性，成员，和类，表示模块内可见(它会保证你所有可能调用的途径都只能在模块内使用,{@link Test})内部属性可以暴漏返回给外部使用
+ *                     kotlin 中可以修饰顶级属性，成员(不是基本类型，需是 internal修饰的对象)，和类，表示模块内可见(它会保证你所有可能调用的途径都只能在模块内使用,{@link Test})内部属性可以暴漏返回给外部使用
  * default            java 中默认
  *                    kotlin中无此定义
  *   场景：一般sdk或者公共组件需要对外隐藏模块的内部细节
@@ -64,12 +64,18 @@ internal var TopInternalMemner = ""
 
 //class St : KotlinClass
 
-private open class PrivateClass
+internal open class PrivateClass
 
-private class PrivateSonClass: PrivateClass()
+ internal class PrivateSonClass: PrivateClass() {
+     override fun toString(): String {
+         return "j"
+     }
+ }
 
-internal class InternalClass{
-    fun  getStr():String{
-        return "sss"       
+internal class InternalClass internal  constructor(){
+     @JvmField
+      internal val s = PrivateSonClass()
+      fun  getStr():String{
+        return "s"
     }
 }

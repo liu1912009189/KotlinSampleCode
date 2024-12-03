@@ -211,7 +211,7 @@ fun main() {
 //    prop.set(18)
 //
     val prop2 = Person7::age
-//    prop2.set(p2,18)
+    prop2.set(p2,18)
 //    var a =  Person5::gentle
 //
 //    val person6 = Person7()

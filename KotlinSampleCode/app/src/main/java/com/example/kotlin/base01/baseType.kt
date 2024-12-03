@@ -15,7 +15,8 @@ fun main(args:Array<String>){
     var d = 2//默认Int
     //b =d//不允许显示或者隐式类型转换,要转换需要使用toXXX函数
     b = d.toDouble()
-    var f = b + c//编译器
+    var f = c + b //编译器
+    println(Long.SIZE_BYTES)//打印 Long的字节数
     println("f:${f::class.java}")
     println("this is test $a")//字符串模版,如果有成员则${a.j}
     System.out.printf("this is test %.1f\n",b)
@@ -29,7 +30,5 @@ fun main(args:Array<String>){
     println("size:$size")
     println("a ===b"+ (a===b) )//比较引用，都是指向常量池字符串2
     println("a==b"+(a==b))//比较内容
-
-
 
 }

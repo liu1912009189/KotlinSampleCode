@@ -12,7 +12,7 @@ object SingletonDemo1
 //2.懒汉式
 class SingletonDemo2 private constructor() {
     companion object {
-        private var instance: SingletonDemo2? = null
+        private var `instance`: SingletonDemo2? = null
             get() {
                 if (field == null) {
                     field = SingletonDemo2()
@@ -63,5 +63,4 @@ class SingletonDemo5 private constructor() {
 
 
 fun main() {
-
 }

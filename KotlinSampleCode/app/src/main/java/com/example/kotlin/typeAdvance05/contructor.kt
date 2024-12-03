@@ -21,7 +21,7 @@ import kotlin.reflect.KProperty
 //推荐使用主构造，带默认参数的形式进行创建（比用此构造起而言可降低复杂度），如果想让Person8的构造重载在java中可见，需要添加
 //@JvmOverloads注解即可
 class Person8 @JvmOverloads constructor(
-   val score: Int,
+    val score: Int,
     age: Int = 18,
     name: String,
     gentle: String = "man"
@@ -30,13 +30,13 @@ class Person8 @JvmOverloads constructor(
         this.gentle = "man"//多个init会合并成一个
     }
 
-    private var total: Int = age //多个init之间的属性赋值也会被整合在构造器里
-        //      private get() {//get的可见性需要和属性的可见性一致
-//            return field
-//        }
-//      public  set(value) {//set的可见性不得大于属性的可见性
-//            field = value
-//        }
+    protected var total: Int = age //多个init之间的属性赋值也会被整合在构造器里
+        protected get() {//get的可见性需要和属性的可见性一致
+            return field
+        }
+        private set(value) {//set的可见性不得大于属性的可见性
+            field = value
+        }
 
     init {
         this.age = 19
@@ -45,11 +45,10 @@ class Person8 @JvmOverloads constructor(
 
     constructor() : this(score = 19, name = "liule")
 
-    var value:Int = 0
-    get() {
-       return 1
-    }
-
+    var value: Int = 0
+        get() {
+            return 1
+        }
 
 
 }

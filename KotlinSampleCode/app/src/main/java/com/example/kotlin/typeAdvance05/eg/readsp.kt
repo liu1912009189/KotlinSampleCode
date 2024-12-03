@@ -17,13 +17,15 @@ import kotlin.reflect.javaType
 
 class Sp<T>(var value: T, val  sp: SharedPreferences) {
 
-
+    init {
+        println("sp 初始化了 ${value!!::class.java.typeName}")
+    }
     operator fun setValue(thisRef: Any?, property: KProperty<*>, value: T) {
         setData(property.name, value)
     }
 
     operator fun getValue(thisRef: Any?, property: KProperty<*>): T {
-        return getData(property.name, value)
+        return getData(property.name,value)
     }
 
     fun setData(name: String, default: T) = with(sp.edit()) {
@@ -38,7 +40,7 @@ class Sp<T>(var value: T, val  sp: SharedPreferences) {
         }.apply()
     }
 
-    fun getData(name: String, default: T): T = with(sp) {
+    fun  getData(name: String,default:T): T = with(sp) {
         println("getData " + name)
         var value = when (default) {
             is Int -> getInt(name, default)
@@ -74,15 +76,17 @@ class ConfigSp<T>(value: T, sp: SharedPreferences, fileName: String = "spfile") 
 object WRSharePrefece {
     lateinit var  sp:SharedPreferences ;
 
-    fun string( defalut: String = ""): Sp<String> =Sp<String>(defalut, sp)
+    fun string( defalut: String = ""): Sp<String> = Sp(defalut, sp)
 
-    fun int(defalut: Int = 0): Sp<Int> = Sp<Int>(defalut, sp)
+    fun int(defalut: Int = 0): Sp<Int> = Sp(defalut, sp)
 
-    fun long(defalut: Long = 0L): Sp<Long> = Sp<Long>(defalut, sp)
+    fun long(defalut: Long = 0L): Sp<Long> = Sp(defalut, sp)
 
-    fun boolean(defalut: Boolean = false): Sp<Boolean> =  Sp<Boolean>(defalut, sp)
+    fun boolean(defalut: Boolean = false): Sp<Boolean> =  Sp(defalut, sp)
 
-    fun float(defalut: Float = 0.0f): Sp<Float> =Sp<Float>(defalut, sp)
+    fun float(defalut: Float = 0.0f): Sp<Float> =Sp(defalut, sp)
+
+
 
 }
 
@@ -92,10 +96,11 @@ class SpHelper(var context: Context) {
     }
 
     var name: String by  WRSharePrefece.string()
+    var name2: String by  WRSharePrefece.string()
     var age: Int by WRSharePrefece.int()
     var height: Float by WRSharePrefece.float()
+    var time:String by WRSharePrefece.string()
 }
 //endregion
 fun main() {
-
 }

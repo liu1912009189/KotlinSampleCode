@@ -1,6 +1,6 @@
 package com.example.kotlin.typeAdvance05
 
-import com.example.kotlin.TestActivity
+//import com.example.kotlin.TestActivity
 
 /**
  * Created by liule on 2020/11/25.
@@ -11,7 +11,7 @@ import com.example.kotlin.TestActivity
  * 1.主构造器必须有且只有一个只读属性
  * 2.不能定义有backing field的属性,即类中只能定义方法和函数
  * 3.被包装的类不能是泛型
- * 4.不能继承父类也不能被继承(可以实现接口)
+ * 4.不能继承父类也不能被继承(因为编译时会被替换成是被包装类型)
  * 5.内联类不能定义在内部类(不想处理 recevier的情况，减少复杂度)
  *
  * 使用场景：1.无符号类型（官方）2.替代枚举(可以减少内存开销)
@@ -54,7 +54,7 @@ object RouteTypes {
 }
 
 fun setRouteType(@RouteTypeJava type: Int) {
-
+    println(type)
 }
 
 fun setRouteTypeKotlin( type: RouteType) {
@@ -70,7 +70,8 @@ fun main() {
     b++ //内联方法直接优化成静态方法
     println(b)//等价于b+=1//在必要时才使用装箱类型
     setRouteType(RouteTypeSub.WALK)//ok
-    TestActivity.setRouteTypeJava(RouteTypeSub.BUSY)
+//    TestActivity.setRouteTypeJava(RouteTypeSub.BUSY)
     //此处也可以使用内联类模拟
     setRouteTypeKotlin(RouteTypes.BUS)
+
 }

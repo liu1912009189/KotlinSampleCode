@@ -2,9 +2,12 @@ package com.example.kotlin;
 
 import com.example.kotlin.highOrderFun04.AbsClass;
 import com.example.kotlin.highOrderFun04.EventManger;
-import com.example.kotlin.typeAdvance05.Stu;
+import com.example.kotlin.highOrderFun04.Stu;
+import com.example.kotlin.typeAdvance05.Config;
+import com.example.kotlin.typeAdvance05.EnumJava;
 import com.example.kotlin.typeAdvance05.json.gson.Person;
 import com.example.mylibrary.InternalClass;
+import com.example.mylibrary.KotlinClassKt;
 import com.google.gson.internal.UnsafeAllocator;
 
 import java.util.ArrayList;
@@ -17,6 +20,10 @@ import java.util.Iterator;
 public class Test2 {
 
     public static void main(String[] args){
+        //128 装箱陷阱
+        Integer x = 127;//Integer.valueof()会自动装箱
+        Integer y = 127;
+        System.out.println(x == y);
 
         EventManger eventManger = new EventManger();
         EventManger.EventLister a = (e)->{};
@@ -56,8 +63,20 @@ public class Test2 {
             }
         };
         InternalClass test = new InternalClass();
-        System.out.println(test.getStr());
+        System.out.println(test.s);
+        System.out.println(KotlinClassKt.getTopInternalMemner());
 //        System.out.println(PersonWithDefaults.class instanceof Class);
+        String x1 = Config.D.getP();
+        System.out.println(x1);
+        String enumJava = EnumJava.BUZY.name();
+        System.out.println(enumJava);
+
+//        TestActivity.StateJava stateJava = TestActivity.StateJava.Idle;
+//        System.out.println(stateJava.name());
+        //@intDef
+//        TestActivity.setRouteTypeJava(RouteTypeSub.BUSY);
+        System.out.println(Stu.class instanceof Object);
+
 
     }
 

@@ -3,7 +3,7 @@ package com.example.kotlin.typeAdvance05
 import android.os.Bundle
 import android.widget.TextView
 import androidx.appcompat.app.AppCompatActivity
-import com.example.kotlin.R
+import com.example.myapplication.R
 
 /**
  * Created by liule on 1/15/24.

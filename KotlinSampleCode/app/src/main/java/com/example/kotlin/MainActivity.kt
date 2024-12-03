@@ -7,6 +7,7 @@ import com.example.kotlin.highOrderFun04.EventManger
 import com.example.kotlin.highOrderFun04.StateManager
 import com.example.kotlin.typeAdvance05.States
 import com.example.kotlin.typeAdvance05.eg.SpHelper
+import com.example.myapplication.R
 
 /**
  * Created by liule on 2020/7/1.
@@ -61,14 +62,22 @@ class MainActivity : AppCompatActivity(R.layout.activit_main) {
 //        println(configSp2.userName)
         //版本2
         val spHelper = SpHelper(this)
-        spHelper.age = 18
-        spHelper.age = 120
-        spHelper.name = "jjj"
-        spHelper.height = 172.0f
+//        spHelper.age = 18
+//        spHelper.age = 120
+//        spHelper.name = "jjj"
+//        spHelper.height = 172.0f
+//        spHelper.time = "jjjdf"
         println("age ${spHelper.age},name ${spHelper.name} ,height ${spHelper.height}")
 
 
         println(States.busy.ordinary())
 
     }
+
+    override fun onDestroy() {
+        super.onDestroy()
+    }
+
+
+
 }

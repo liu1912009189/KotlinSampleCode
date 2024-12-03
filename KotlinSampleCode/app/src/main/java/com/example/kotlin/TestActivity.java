@@ -120,12 +120,12 @@ public class TestActivity extends AppCompatActivity {
         Singleton.INSTANCE.y();
        System.out.println(Singleton.z);
        Singleton.InnerSingleton.INSTANCE.getX();
-        int x = new Config().x;
+        String x = Config.D.getP();
         new Config().getZ();
         Config.y();
         Config.getP();
-        Config.Companion.getQ();
-
+//        String dd = Config.y;
+       Config.D.getQ();
 //        Config.Inner inner = new Config.Inner();
         //data class
         Book book = new Book(1L,"lule",new Stu(18));
@@ -135,6 +135,7 @@ public class TestActivity extends AppCompatActivity {
         System.out.println(stateJava.name());
         //@intDef
         setRouteTypeJava(RouteTypeSub.BUSY);
+//        SerialFormatKt.encodeToHexString()
     }
 
     enum StateJava{
@@ -143,7 +144,7 @@ public class TestActivity extends AppCompatActivity {
     }
 
     public static void setRouteTypeJava(@RouteTypeJava int routeType){
-
+        System.out.println(routeType);
     }
 }
 

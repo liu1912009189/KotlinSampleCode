@@ -4,14 +4,15 @@ plugins {  // #1
 }
 
 android {
-    compileSdkVersion(30)  // #2
-    buildToolsVersion("30.0.2")
+    namespace = "com.example.mylibary"
+    compileSdk = 30  // #2
+    buildToolsVersion = "30.0.2"
 
     defaultConfig {
-        minSdkVersion(21)
-        targetSdkVersion(30)
-        versionCode = 1
-        versionName = "1.0"
+        minSdk = 21
+//        targetSdk = 33
+//        versionCode = 1
+//        versionName = "1.0"
     }
 
     buildTypes {
@@ -24,10 +25,17 @@ android {
         }
     }
 
-    compileOptions{
-        sourceCompatibility = JavaVersion.VERSION_1_8
-        targetCompatibility = JavaVersion.VERSION_1_8
+    compileOptions {
+        sourceCompatibility = JavaVersion.VERSION_17
+        targetCompatibility = JavaVersion.VERSION_17
     }
+
+    kotlinOptions{
+        jvmTarget = "17"
+    }
+
+
+
 }
 dependencies {
     implementation(

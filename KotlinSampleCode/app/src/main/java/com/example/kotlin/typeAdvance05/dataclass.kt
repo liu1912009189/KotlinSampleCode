@@ -1,4 +1,4 @@
-package com.example.kotlin.typeAdvance05
+  package com.example.kotlin.typeAdvance05
 
 import com.example.kotlin.Test
 
@@ -17,7 +17,7 @@ import com.example.kotlin.Test
  * 不推荐使用）。也可以将主构造的所有参数默认都复制，这样也会生成一个无参构造器
  */
 @Test
-data class Book(val id:Long,val name:String,val stu:Stu){
+data class Book(val id:Long,val name:String,val stu:Stu):Stu(19){
     init {
 //        println("hello book")
     }
@@ -26,7 +26,7 @@ data class Book(val id:Long,val name:String,val stu:Stu){
 @Test
  class   Stu(var age:Int)
 
-class  A(var name:String)
+class  A(override var name:String):Book(1,"",Stu(3))
 
 //data class B()//(必须有参数)
 
@@ -35,6 +35,7 @@ fun main() {
     println(a.hashCode())
     a.name = "333"
     println(a.hashCode())
+
 
     val book = Book(1L,"liule",Stu(18))
    var set = mutableSetOf<Book>()

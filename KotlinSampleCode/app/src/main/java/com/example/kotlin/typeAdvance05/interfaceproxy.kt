@@ -35,12 +35,18 @@ class SupperArray<E>(val list: MutableList<E?> = ArrayList(), val map: MutableMa
     override operator  fun set(index: Int, element: E?): E? {
         if(index>= list.size){
           repeat(index - list.size+1){
+              println("jj")
               list.add(null)
           }
         }
         list.set(index,element)
        return element
     }
+
+
+
+
+
 
     override fun toString(): String {
         return "$list,$map"

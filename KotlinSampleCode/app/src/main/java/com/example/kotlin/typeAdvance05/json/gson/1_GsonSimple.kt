@@ -10,14 +10,17 @@ import com.google.gson.Gson
  */
 // Gson
 //数据类默认没有无餐构造函数，这里使用的 unsafe类创建的实力对象
-  class Person(val name: String, val age: Int) {
-      val s:String = "hello"
+ data class Person(val name: String?, val age: Int) {
+
 
   }
 
+
+
+
 fun main(){
     val gson = Gson()
-    val toJson = gson.toJson(Person("Benny Huo", 20))
+    val toJson = gson.toJson(Person(null, 20))
     println(toJson)
     println(gson.fromJson("""{"name":"Benny Huo","age":20}""", Person::class.java))
 }
