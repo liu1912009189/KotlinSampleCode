@@ -13,13 +13,14 @@ fun main(args:Array<String>){
     var c:Long  = 2//必须是大写L
     var b = 3.0
     var d = 2//默认Int
+    var e = 2.0
     //b =d//不允许显示或者隐式类型转换,要转换需要使用toXXX函数
     b = d.toDouble()
     var f = c + b //编译器
     println(Long.SIZE_BYTES)//打印 Long的字节数
     println("f:${f::class.java}")
     println("this is test $a")//字符串模版,如果有成员则${a.j}
-    System.out.printf("this is test %.1f\n",b)
+    System.out.printf("this is test %.2f\n",b)
     System.out.printf("this is test %f \n",b)
     var s:String? = """
         this is my first project 

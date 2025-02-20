@@ -33,10 +33,12 @@ import java.util.List;
  */
 public class TestActivity extends AppCompatActivity {
 
+
     @RequiresApi(api = Build.VERSION_CODES.R)
     @Override
     protected void onCreate(@Nullable Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        test2("");
          long a = 3;
          double b = 3.0;
          double c = a + b;
@@ -145,6 +147,23 @@ public class TestActivity extends AppCompatActivity {
 
     public static void setRouteTypeJava(@RouteTypeJava int routeType){
         System.out.println(routeType);
+    }
+
+    //定义一个函数 函数名：test
+    //函数参数：String name
+    //当满足条件时，抛出运行时异常
+    public static void test3(String name) throws Exception {
+        if(name.equals("")){
+            throw new Exception("name is empty");
+        }
+    }
+    public static void test2(String name) {
+        try {
+            test3(name);
+        }catch (Exception e){
+
+        }
+
     }
 }
 

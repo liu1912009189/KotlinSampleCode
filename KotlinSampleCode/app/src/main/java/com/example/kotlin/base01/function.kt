@@ -28,7 +28,7 @@ fun main(args:Array<String>){
     //默认参数
     defaultParameter(6, 7)
     //具名参数
-    SpecialNameParameter(b = 4L)
+    SpecialNameParameters(b = 4L)
 
     val kFunction1:Foo.()->Any = Foo::test0
     //匿名函数
@@ -80,8 +80,12 @@ fun mutiReturnValue(a:Int,b:Long):Triple<String,Int,Long>{
 fun defaultParameter(a:Int,b:Long,c:Long = 0,d:Int = 1){
     println("a=$a,b=$b,c=$c")
 }
+
 //具名参数
 fun SpecialNameParameter(a:Int =0,b:Long,c:Long = 0){
     println("a=$a,b=$b,c=$c")
 }
-
+//默认参数可以放左边 since 2.0，但需要配合具名参数使用
+fun SpecialNameParameters(c:Long = 0,b:Long){
+    println(",b=$b,c=$c")
+}

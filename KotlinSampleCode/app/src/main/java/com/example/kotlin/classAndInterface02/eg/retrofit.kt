@@ -30,9 +30,9 @@ fun main(){
     if(repository == null){
 //        println("Errorcode${result.code()},ErrorMsg${result.message()}")
     }else{
-        println("${repository.name}")
+        println(repository.name)
         println("${repository.stargazers_count}")
-        println("${repository.git_url}")
+        println(repository.git_url)
     }
 
     File("test.html").writeText(

@@ -13,9 +13,13 @@ fun main(args:Array<String>){
     var a1:IntArray = IntArray(3){it}//其实省略了it->lamba表达式
     var a2 = arrayOf(1.0,2.0,"额")//这是java Integer装箱数组形式,还有Array<Char> ,Array<Double>,Array<String>
     //创建String 的数组只能用第二种
-
+    println(a2.contentToString())
+    //打印a2每个元素的类型
+    for(ele in a2){
+        println(ele::class.java.simpleName)
+    }
     //打印
-    println(a1.contentToString())
+    println(a1.joinToString())
     println(a1.size)
     //遍历 对应Java 中增强for
     println(a.size)
@@ -25,6 +29,7 @@ fun main(args:Array<String>){
     //遍历高级写法2 增强for循环的lamba写法
     a+=1
     a+=2
+
     a.forEach {ele ->
         println(ele)
     }
@@ -74,3 +79,4 @@ fun main(args:Array<String>){
 
 
 }
+

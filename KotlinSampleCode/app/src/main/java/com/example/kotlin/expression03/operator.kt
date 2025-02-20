@@ -50,7 +50,7 @@ fun main(){
     //> 等价于compareTo
     2 < 3//2.compareTo(3) < 0
     var f:(Int)->Unit = ::foo
-    f(2)//等价于f.invoke(2)
+    f (2)//等价于f.invoke(2)
     var func = fun (){//匿名函数，函数本来就是一种类型，匿名函数可以直接赋值给一个变量
         println()
     }

@@ -9,6 +9,8 @@ import androidx.annotation.Nullable;
  * ----2020/7/28-------liule----xxxxxxxxx--
  */
 public class Data {
+    private String titles;
+
     public Data(){
 
     }
@@ -23,3 +25,4 @@ public class Data {
         Log.e("data","test");
     }
 }
+

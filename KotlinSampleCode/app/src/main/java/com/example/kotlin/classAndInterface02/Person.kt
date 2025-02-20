@@ -14,14 +14,15 @@ import com.example.kotlin.typeAdvance05.Person8
  * 4.java中类的构造器必须和类名一样且没有返回值，kotlin中有主构造和次级构造函数
  */
 //声明是什么都不写，默认会有一个无参的主构造函数,一个类至少有一个主构造函数，其他次级构造函数必须委托或者直接调用主构造函数
-//如果没有声明主构造函数，会默认去调用无参的主构造函数
+//如果没有声明主构造函数，会默认去调用无参的主构造函数，一旦声明(主或次)构造，默认的主构造将不存在，除非主动定义！！！！
 class Person {
 
 }
 
 //如果没有注解或者可最安全见修饰符则可以省略constructor关键字
+//open 作用在方法上可以延续，作用在类时不可以哦延续
 open class Person1(age: Int) {
-    var age: Int
+    var age: Int = age
     val ts :Boolean
     get() {
         return age > 4
@@ -31,7 +32,7 @@ open class Person1(age: Int) {
         this.age = age
     }
 
-    var gentle: String = ""//多个init之间的属性也会被合并到主构造中
+    var gentle: String = ""//多个init之间的属性也会被合并到构造中
 
     init {
         println("可以有多个init")
@@ -48,8 +49,7 @@ class X : Person1() {
 }
 
 //次级构造函数，必须用constructor声明
-abstract class Person2 {
-    var age: Int
+abstract class Person2(var age: Int) {
 
     //init 代码块是初始化代码块，它不和构造器绑定.在类的初始化过程中编译器会将的代码和构造器的方法体进行合并且置于方法体的顶行，
     //整个初始化过程中只执行一次，它可以出现线在主或次构造器执行时。
@@ -57,22 +57,20 @@ abstract class Person2 {
 //        println("this is Person2主构造参数代码块") //error
     }
 
-    constructor(age: Int) {
+    init {
         println("this is Person2次构造参数代码块")
-        this.age = age
     }
 //
-//    constructor(age: Int) {//会默认优先调用主参数代码块再执行次构造代码块
+//    constructor(age: Int) {//会默认优先调用init码块再执行次构造代码块
 //        println("this is 次构造函数代码块")
 //        this.age = age
 //    }
-
+    //open 作用在方法上可以延续，作用在类时不可以哦延续
     open fun Test2() {
 
     }
 
     abstract fun Test()
-
 
 }
 
@@ -114,7 +112,7 @@ open class Person4 {
 }
 
 //这是通过主构造参数赋值
-class Person5(name: String, age: Int, var gentle: String) : Person4(name, age) {
+class Person5(name: String, age: Int, var gentle: String) : Person4(name, age) {//这里的 Person4(,)只是表示通过 Person5主构造的方式调用person4的构造函数(可以是主构造也可以是从构造)
     //init 代码块是初始化代码块，它不和构造器绑定.在类的初始化过程中编译器会将的代码和构造器的方法体进行合并且置于方法体的顶行，
     //整个初始化过程中只执行一次，它可以出现线在主或次构造器执行时。
     init {
@@ -143,7 +141,7 @@ var Person5.gentleE: String
         this.gentle = value
     }
 
-open class Person6() : Person2(age = 18) {
+open class Person6() : Person2(age = 18) {//这里调用的是父类的次构造
     var name: String = ""
     var gentle: String? = ""
         get() = null
@@ -176,7 +174,7 @@ class Person7 : Person6 {
 //        println("this is Person7孙子类主构造参数代码块,无参数")//error
     }
 
-    constructor(age: Int)  {//这里默认会调用super()，因为没有参数所以可以省略
+    constructor(age: Int)  {// 这里默认主构造不存在，但 Person7继承 Person6,必须调用父类构造函数，这里默认会调用super()，因为没有参数所以可以省略
         println("this is Person7孙子类次构造参数代码块,一个参数")
     }
 

@@ -64,6 +64,7 @@ operator fun Student.invoke( name:String, age:Int){
 
 
 fun main() {
+
     val students: HashSet<Student> = HashSet()
     (0..5).forEach {
         students += Student(18, "liule")
@@ -75,18 +76,22 @@ fun main() {
     var student2: HashSet<Student> = HashSet()
     val s1 = Student(18, "liule")
     val s2 = Student(18, "liule")
+    //内容相同，hashcode相同，不代表就是同一个对象
     println("s1==s2:${s1==s2},s1===s2:${s1===s2},s1.hashcode${s1.hashCode()},s2.hashcode:${s2.hashCode()}")
-
     s1 test "2"
     s1("1",2)
 
+    println("----改变 hashcode 前------")
     student2.add(s1)
     println(student2.joinToString()  )
     student2.forEach { println(it.hashCode()) }
     s1.age = 19
+    println("----改变 hashcode 后------")
     println(student2.joinToString()  )
     student2.forEach { println(it.hashCode()) }
+    println("-----remove ------")
     println(s1.hashCode())
+    student2.remove(s1)
     println(student2.contains(Student(18, "liule")))
     println(student2.size)
     println(student2.joinToString() )
@@ -95,6 +100,6 @@ fun main() {
     println(a + b)
     println(b - a)
     println(a * 3)
-    println(b / 0)
+//    println(b / 0)
     println(b / "ld")
 }

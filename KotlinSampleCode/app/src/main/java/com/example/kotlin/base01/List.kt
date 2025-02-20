@@ -15,18 +15,18 @@ fun main(args: Array<String>) {
     //list set map 是不可变集合 mutable+list(set,map)可变集合有add  remove方法
     val list = listOf<Int>()
     val toMutableList = list.toMutableList()
+
     println(toMutableList.joinToString())
     toMutableList += 1
 
     //map key to value  所有的键值对中key都是String 类型
     var map = mutableMapOf("hello" to 1, "kotlin" to 2)
     map = mapOf<String,Int>().toMutableMap()
-  
+
     val set = setOf<Int>().toMutableSet()
     set += 1
-
     map["hello"]     = 1
-
+    map -= "hello"
     //list
     val stringList = ArrayList<String>()
     stringList += "hello"

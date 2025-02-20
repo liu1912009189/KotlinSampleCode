@@ -1,5 +1,6 @@
 package com.example.kotlin
 
+import com.example.kotlin.classAndInterface02.SimpleInterface
 import kotlin.reflect.KTypeProjection
 import kotlin.reflect.typeOf
 
@@ -17,6 +18,8 @@ fun main(vararg args:String){
 //    val projections = listStringType.arguments.map { KTypeProjection.invariant(it.type!!) }
     println(listStringType) // 输出：[KTypeProjection(type=String)]
     listStringType.arguments.map { print(it) }
+    test()
+
 
 //    // 描述一个 List<out Number> 类型的投影
 //    val listOutNumberType = typeOf<List<out Number>>()
@@ -27,4 +30,8 @@ fun main(vararg args:String){
 //    val listStarType = typeOf<List<*>>()
 //    val starProjections = listStarType.arguments.map { KTypeProjection.STAR }
 //    println(starProjections) // 输出：[KTypeProjection.STAR]
+}
+
+fun  test() {
+    throw RuntimeException()
 }

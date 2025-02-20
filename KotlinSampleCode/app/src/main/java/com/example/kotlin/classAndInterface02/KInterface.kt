@@ -14,6 +14,7 @@ interface KInterface {
 //       set(value) {
 //
 //       }
+    fun test(){}
 }
 
 class KS : KInterface{

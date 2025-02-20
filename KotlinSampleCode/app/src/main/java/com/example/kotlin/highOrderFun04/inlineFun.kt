@@ -28,22 +28,22 @@ fun main() {
 
     cost{
         array.forEach {
-//            if(it == 2)return@forEach //此处相当于continue
-            if(it == 2) return@cost //此处相当于break
+            if(it == 2)return@forEach //此处相当于continue
+//            if(it == 2) return@cost //此处相当于break
             println(it)
         }
     }
 
-    cost{
-        for (e in array) {
-            if(e == 2)continue //此处相当于break
-            println(e)
-        }
-    }
+//    cost{
+//        for (e in array) {
+//            if(e == 2) break
+//            println(e)
+//        }
+//    }
 
-    cost {
-        fu()//此处lamda表达式无法替代内联参数
-    }
+//    cost {
+//        fu()//此处lamda表达式无法替代内联参数
+//    }
     //local return :返回lamba表达式
     println("----this local return start-----")
     cost { return@cost} //此处就是局部return ，

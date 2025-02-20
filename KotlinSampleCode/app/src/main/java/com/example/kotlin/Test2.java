@@ -1,5 +1,6 @@
 package com.example.kotlin;
 
+import com.example.kotlin.bean.DataK;
 import com.example.kotlin.highOrderFun04.AbsClass;
 import com.example.kotlin.highOrderFun04.EventManger;
 import com.example.kotlin.highOrderFun04.Stu;
@@ -21,9 +22,13 @@ public class Test2 {
 
     public static void main(String[] args){
         //128 装箱陷阱
-        Integer x = 127;//Integer.valueof()会自动装箱
-        Integer y = 127;
+        Integer x = 128;//Integer.valueof()会自动装箱
+        Integer y = 128;
         System.out.println(x == y);
+
+        DataK dataK = new DataK();
+        String name = dataK.getName();
+        System.out.println(name.length());
 
         EventManger eventManger = new EventManger();
         EventManger.EventLister a = (e)->{};
@@ -76,11 +81,18 @@ public class Test2 {
         //@intDef
 //        TestActivity.setRouteTypeJava(RouteTypeSub.BUSY);
         System.out.println(Stu.class instanceof Object);
-
+//        test();
 
     }
 
     public static class B{
         public void test(){}
     }
+
+    public static void test() throws Exception{
+        throw new RuntimeException("");
+    }
 }
+
+
+

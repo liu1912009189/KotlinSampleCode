@@ -18,13 +18,29 @@ val ss:Int
 get() {
     return 3
 }
+// 顶层常量
+const val VERSION = 1.0
+
+class Application {
+    companion object {
+        // 伴生对象中的常量
+        const val APP_NAME = "MyApp"
+    }
+}
+
+object Config {
+    // object 声明中的常量
+    const val TIMEOUT = 5000
+}
 
 
 fun main() {
     println(a)
     //变量
     var a :Int = 5
-
+    println("Version: $VERSION")
+    println("App Name: ${Application.APP_NAME}")
+    println("Timeout: ${Config.TIMEOUT}")
     //只读变量,在声明局部变量时，等价于final，全局或者成员变量则不是因为可以复写get方法
     val b:Int = 0
     //常量引用，引用是常量，内容不是，是一个运行时常量，刚开始可以不用赋值，赋值后不能修改，而const  是编译期常量，val 是运行时常量

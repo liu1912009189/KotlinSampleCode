@@ -12,9 +12,8 @@ fun main(){
     }
 
     //在java中 Runnable r = ()->{}如果一个参数都没有，仍然要写()->而kotlin 中可以不写
-    val func  ={
+    val func  = Int.Companion
 
-    }
     val func2 = {p:Int -> println(p)}
     //lamba 表达式类型为(Int)->Unit,lamba表达式最后一行的返回值即为整个表达式的返回值，表达式中的参数或者声明的参数久违lamba表达式参数的类型
     val f1:(Int)->Unit = {p-> println(p)}
@@ -34,5 +33,15 @@ fun main(){
 
     var run = {}
     Runnable(run)
-
+    test(8)//抛出异常,但 kotlin中不会提示，但不代表开发者不需要处理
 }
+
+//定义一个函数当满足参数为 0 抛出异常
+ fun test(i:Int){
+     if(i==0){
+         throw Exception("i can not be zero")
+     }
+ }
+
+
+
