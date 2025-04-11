@@ -7,6 +7,7 @@ package com.example.kotlin.highOrderFun04
  *
  */
 class StateManager{
+    var list = arrayListOf<EventManger.EventLister>()
  fun   interface StateChangedListener{
         fun onChanged(s:Int)
     }
@@ -16,6 +17,14 @@ class StateManager{
     }
 
     fun addEventListener(l: EventManger.EventLister){
+        list.add(l)
+    }
 
+    fun removeEventListener(l: EventManger.EventLister){
+        list.remove(l)
+    }
+
+    fun getListenerSize():Int{
+        return list.size
     }
 }

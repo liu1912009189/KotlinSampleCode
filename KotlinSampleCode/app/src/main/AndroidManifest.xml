@@ -19,6 +19,9 @@
             </intent-filter>
 
         </activity>
+       <activity android:name="com.example.kotlin.TestActivity"
+           android:exported="true"
+           />
         <activity android:name="com.example.kotlin.typeAdvance05.lateInit" />
     </application>
 

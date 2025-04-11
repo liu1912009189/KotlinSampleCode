@@ -11,8 +11,8 @@ import java.lang.Exception
  *
  */
 
-//常量，只能定义在顶层或者object中，并且只能修饰基本类型，且需要立马赋值。等同于java中public static final
-const val  a = 1
+//const常量，只能定义在顶层或者object中，并且只能修饰基本类型，且需要立马赋值。等同于java中public static final
+const val  a = "j"
 
 val ss:Int
 get() {

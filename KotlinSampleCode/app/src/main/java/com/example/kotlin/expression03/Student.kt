@@ -26,12 +26,12 @@ open class Student(var age: Int, var name: String) {
         return 10 + age * 7 + name.hashCode()
     }
 
-    infix  fun test(o:String){
+    infix fun test(o: String) {
 
     }
 }
 
-class StudentGoo( age: Int,name: String,val gentle:String) :Student(age,name)
+class StudentGoo(age: Int, name: String, val gentle: String) : Student(age, name)
 
 
 //字符串+
@@ -58,12 +58,16 @@ operator fun String.div(o: Any): Int {
     }.count { it }
 }
 
-operator fun Student.invoke( name:String, age:Int){
+operator fun Student.invoke(name: String, age: Int) {
 
 }
 
 
 fun main() {
+
+    var set = mutableListOf(2, 3)
+    var set2 = set - 2// 这里创建了一个新的集合
+    println(set === set2)
 
     val students: HashSet<Student> = HashSet()
     (0..5).forEach {
@@ -76,26 +80,26 @@ fun main() {
     var student2: HashSet<Student> = HashSet()
     val s1 = Student(18, "liule")
     val s2 = Student(18, "liule")
-    //内容相同，hashcode相同，不代表就是同一个对象
-    println("s1==s2:${s1==s2},s1===s2:${s1===s2},s1.hashcode${s1.hashCode()},s2.hashcode:${s2.hashCode()}")
+    //内容相同，hashcode相同，不代表就是同一个对象（但默认条件下是的)）
+    println("s1==s2:${s1 == s2},s1===s2:${s1 === s2},s1.hashcode${s1.hashCode()},s2.hashcode:${s2.hashCode()}")
     s1 test "2"
-    s1("1",2)
+    s1("1", 2)
 
     println("----改变 hashcode 前------")
     student2.add(s1)
-    println(student2.joinToString()  )
+    println(student2.joinToString())
     student2.forEach { println(it.hashCode()) }
     s1.age = 19
     println("----改变 hashcode 后------")
-    println(student2.joinToString()  )
+    println(student2.joinToString())
     student2.forEach { println(it.hashCode()) }
     println("-----remove ------")
     println(s1.hashCode())
     student2.remove(s1)
     println(student2.contains(Student(18, "liule")))
-    println(student2.size)
-    println(student2.joinToString() )
-    val a = "hello"
+    println(if (student2.size == 1)"移除失败" else "移除成功")
+    println(student2.joinToString())
+    val a = "hello "
     val b = "hello world"
     println(a + b)
     println(b - a)

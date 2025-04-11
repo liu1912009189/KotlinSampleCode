@@ -14,31 +14,35 @@ import java.io.File
 fun main() {
     //读取所有内容
     //版本一：我的版本
-//    val hashMap = HashMap<Char, Int>()
-//    val text = File("test.html").reader().buffered().readLines()
-//    val c = text.filter {
-//        it != ""
-//    }.flatMap { it: String ->
-//        it.asSequence()
-//    }.filter {
-//        it != ' '
-//    }.sumBy {
-//        if (it in hashMap) {
-//            val old = hashMap[it]?:0
-//            hashMam ,p[it] = old + 1
-//        } else hashMap[it] = 1
-//        0
-//    }
-//   hashMap.forEach {
-//       print("(${it.key},${it.value}),")
-//   }
+    val hashMap = HashMap<Char, Int>()
+    val text = File("test.html").reader().buffered().readLines()
+    val c = text.filter {
+        it != ""
+    }.flatMap { it: String ->
+        it.asSequence()
+    }.filter {
+        it != ' '
+    }.forEach {
+        if (it in hashMap) {
+            val old = hashMap[it] ?: 0
+            hashMap[it] = old + 1
+        } else hashMap[it] = 1
+    }
+    println("hashmap 大小为：${hashMap.size}")
+    hashMap.forEach {
+        print("(${it.key},${it.value}),")
+    }
+    println()
     //版本二，正确的版本
     File("test.html").readText().toCharArray()//1.读取整个文本
         .filterNot { it.isWhitespace() }//2.过滤空白字符
         .groupBy {
-            it }//3.分组好计数
+            it
+        }//3.分组好计数
         .map {
             "(${it.key},${it.value.size})"
-        }.let {
-            println(it.joinToString()) }
+        }
+        .let {
+            println(it.joinToString())
+        }
 }

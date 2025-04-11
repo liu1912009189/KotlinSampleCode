@@ -34,7 +34,7 @@ fun Student.exmple(name: String) {
 //在实际编译成java代码时，实质上是一个静态方法 public static  String getGentle(Student student)  只是为了方便访问内部属性
 var Student.gentle: String
     get() {
-        return this.sex
+        return sex
     }
     //     get() = gentle
     set(value) {

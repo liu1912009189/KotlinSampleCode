@@ -33,7 +33,7 @@ class MainActivity : AppCompatActivity(R.layout.activit_main) {
 
             }
         }
-        StateManager().addChangeListener(StateManager.StateChangedListener{ it:Int ->
+        StateManager().addChangeListener(StateManager.StateChangedListener{ s:Int->
 
         })
 //        StateManager().addChangeListener{s:Int ->

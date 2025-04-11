@@ -2,7 +2,6 @@ package com.example.kotlin;
 
 import android.os.Build;
 import android.os.Bundle;
-import android.util.Log;
 import android.view.View;
 import android.widget.TextView;
 
@@ -46,11 +45,11 @@ public class TestActivity extends AppCompatActivity {
         char ds = '决';
         Person6 person6 = new Person6();
         String gentle = person6.getGentle();
-        Log.e(this.getClass().getSimpleName(), gentle);
+   //     Log.e(this.getClass().getSimpleName(), gentle);
 
         int[] d = new int[5];
         for (int element : d) {
-            System.out.println(element);
+           // System.out.println(element);
         }
         if("ff"== "s");
         TextView e = new TextView(this);
@@ -88,7 +87,10 @@ public class TestActivity extends AppCompatActivity {
 
              }
          };
+        Runnable runnable1 = () -> {//sam
 
+        };
+        runnable1.run();
 
 
          //java接口 java方法
@@ -101,6 +103,8 @@ public class TestActivity extends AppCompatActivity {
         //java接口 kotlin方法
         StateManager stateManager = new StateManager();
         stateManager.addEventListener(eventLister);
+        stateManager.removeEventListener(eventLister);
+        System.out.println(stateManager.getListenerSize());
         //kotlin接口 java方法
         StateManager.StateChangedListener listener = (l)->{};
         eventManger.addStateListener(listener);

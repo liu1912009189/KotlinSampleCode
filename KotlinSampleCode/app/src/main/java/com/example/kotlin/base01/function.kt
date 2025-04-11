@@ -84,6 +84,7 @@ fun defaultParameter(a:Int,b:Long,c:Long = 0,d:Int = 1){
 //具名参数
 fun SpecialNameParameter(a:Int =0,b:Long,c:Long = 0){
     println("a=$a,b=$b,c=$c")
+
 }
 //默认参数可以放左边 since 2.0，但需要配合具名参数使用
 fun SpecialNameParameters(c:Long = 0,b:Long){

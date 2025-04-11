@@ -39,7 +39,7 @@ import java.util.concurrent.Callable
    @JvmField var x = 2
     //普通类可以通过伴生对象（首先是一个对象实例，
     // 其次对象实例类名和外部类相同）来添加静态成员，只是使用方式上保持一致(对于java而言，kotlin没有静态成员的概念)
-   companion object D  :Person9(){//可以给半生对象自定义类型，在 java中访问时需要使用该类型对应的实例
+   companion object  D :Person9(){//可以给半生对象自定义类型，在 java中访问时需要使用该类型对应的实例
        @JvmStatic fun y(){}
         @JvmStatic
         var p = "j"
@@ -77,6 +77,7 @@ fun main() {
     Singleton.y()
     Singleton.z
     Singleton.InnerSingleton.x
+    Config.p
     Config.y()
     Config.q
     println( Config.ss )

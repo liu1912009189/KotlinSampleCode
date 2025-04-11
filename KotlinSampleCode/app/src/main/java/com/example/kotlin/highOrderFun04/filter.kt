@@ -30,7 +30,7 @@ fun main() {
             println("x1:$x,x2:$y")
             x.toString() + y
         }
-//        .forEach { println(it) }
+        .let { println(it) }
     println("--------懒汉式写法-----------")//懒汉式的流程和rxjava基本差不多，
     // 即必须要有最后的聚合操作否则前面的都不执行，rxjava必须要有相关的订阅操作否则也不执行
 
@@ -51,14 +51,23 @@ fun main() {
             println("x:$x,y:$y")
             x.toString() + y
         }
-//            .reduce { acc, s ->
-//            println("acc:$acc,s:$s")
-//            acc + s
+//        .forEach {
+//            println(it)
 //        }
-            .fold(String()) { acc, s ->
-                println("acc:$acc,s:$s")
-                acc + s
-            }
-    println(r.toString())
+            .reduce { acc, s ->
+            println("acc:$acc,s:$s")
+            acc + s
+        }
+//            .fold(String()) { acc, s ->
+//                println("acc:$acc,s:$s")
+//                acc + s
+//            }
+
+//    println(r.toString())
+     var iterator = (Iterable<Any>::iterator)(1 .. 8)//函数引用，参数是receiver
+    println(iterator.asSequence().joinToString())
+   var s = (1..4 ).iterator().asSequence().sum()
+    println(s)
+
 
 }

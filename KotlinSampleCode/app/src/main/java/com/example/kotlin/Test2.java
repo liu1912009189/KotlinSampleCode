@@ -13,6 +13,8 @@ import com.google.gson.internal.UnsafeAllocator;
 
 import java.util.ArrayList;
 import java.util.Iterator;
+import java.util.function.BiPredicate;
+import java.util.function.Function;
 
 /**
  * Created by liule on 2020/7/26.
@@ -82,6 +84,12 @@ public class Test2 {
 //        TestActivity.setRouteTypeJava(RouteTypeSub.BUSY);
         System.out.println(Stu.class instanceof Object);
 //        test();
+// Lambda 表达式
+        Function<Integer, Double> squareLambda = s -> Math.sqrt(s);
+        // Lambda 表达式
+        BiPredicate<String, String> equalsLambda = (s, b) -> a.equals(b);
+// 方法引用
+        BiPredicate<String, String> equalsRef = String::equals;
 
     }
 

@@ -29,6 +29,9 @@ public class   EventManger {
         return eventListers.size();
     }
 
+    public void clear(){
+        eventListers.clear();
+    }
     public void s(AbsClass s){
        s.test();
     }

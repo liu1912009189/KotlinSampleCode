@@ -24,7 +24,7 @@ class Person8 @JvmOverloads constructor(
     val score: Int,
     age: Int = 18,
     name: String,
-    gentle: String = "man"
+    gentle: String = "man",
 ) : Person6() {
     init {//score 全局可见 age,没有加val/var则构造起内可见
         this.gentle = "man"//多个init会合并成一个
@@ -41,6 +41,7 @@ class Person8 @JvmOverloads constructor(
     init {
         this.age = 19
     }
+
 
 
     constructor() : this(score = 19, name = "liule")
